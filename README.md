@@ -11,3 +11,5 @@ Spring Security e JWT 0.12.6
 Spring Data JPA e MySQL 8.4 (LTS)
 Lombok
 Springdoc OpenAPI v3.1.1 (Swagger)
+
+Documento Técnico: https://docs.google.com/document/d/1_m6LTjBaGe_DNEmua7pMtavVJc9_9g2nY4IGq7z9bFU/edit?usp=sharing
