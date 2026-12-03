@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.gabriel</groupId>
-    <artifactId>workShop_api</artifactId>
+    <artifactId>campus-anakaton</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>workShop_api</name>
-    <description>workShop_api</description>
+    <name>campus-anakaton</name>
+    <description>campus-anakaton</description>
     <url/>
     <licenses>
         <license/>

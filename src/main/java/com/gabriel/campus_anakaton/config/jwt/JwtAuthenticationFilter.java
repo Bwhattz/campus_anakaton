@@ -1,6 +1,6 @@
-package com.gabriel.workshop_api.config.jwt;
+package com.gabriel.campus_anakaton.config.jwt;
 
-import com.gabriel.workshop_api.config.userdetails.CustomUserDetailsService;
+import com.gabriel.campus_anakaton.config.userdetails.CustomUserDetailsService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

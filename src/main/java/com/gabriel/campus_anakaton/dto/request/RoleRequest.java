@@ -1,7 +1,7 @@
-package com.gabriel.workshop_api.dto.request;
+package com.gabriel.campus_anakaton.dto.request;
 
-import com.gabriel.workshop_api.enums.StatusProfile;
-import com.gabriel.workshop_api.model.Role;
+import com.gabriel.campus_anakaton.enums.StatusProfile;
+import com.gabriel.campus_anakaton.model.Role;
 import jakarta.validation.constraints.NotBlank;
 
 public record RoleRequest(

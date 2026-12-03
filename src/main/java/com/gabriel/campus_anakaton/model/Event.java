@@ -1,6 +1,6 @@
-package com.gabriel.workshop_api.model;
+package com.gabriel.campus_anakaton.model;
 
-import com.gabriel.workshop_api.enums.EventStatus;
+import com.gabriel.campus_anakaton.enums.EventStatus;
 import jakarta.persistence.*;
 import lombok.*;
 

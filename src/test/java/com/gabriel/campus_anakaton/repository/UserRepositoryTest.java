@@ -1,4 +1,4 @@
-package com.gabriel.workshop_api.repository;
+package com.gabriel.campus_anakaton.repository;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

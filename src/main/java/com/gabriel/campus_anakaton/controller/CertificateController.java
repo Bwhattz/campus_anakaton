@@ -1,9 +1,9 @@
-package com.gabriel.workshop_api.controller;
+package com.gabriel.campus_anakaton.controller;
 
-import com.gabriel.workshop_api.model.Certificate;
-import com.gabriel.workshop_api.dto.request.CertificateRequest;
-import com.gabriel.workshop_api.dto.response.CertificateResponse;
-import com.gabriel.workshop_api.service.CertificateService;
+import com.gabriel.campus_anakaton.model.Certificate;
+import com.gabriel.campus_anakaton.dto.request.CertificateRequest;
+import com.gabriel.campus_anakaton.dto.response.CertificateResponse;
+import com.gabriel.campus_anakaton.service.CertificateService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -57,7 +57,7 @@ public class CertificateController {
         return certificateService.findByCode(code)
                 .map(CertificateResponse::fromCertificate)
                 .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+                .orElseGet(() -> ResponseEntity.notFound().build());
 
     }
 

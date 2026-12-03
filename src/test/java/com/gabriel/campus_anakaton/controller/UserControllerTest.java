@@ -1,10 +1,10 @@
-package com.gabriel.workshop_api.controller;
+package com.gabriel.campus_anakaton.controller;
 
-import com.gabriel.workshop_api.config.jwt.JwtService;
-import com.gabriel.workshop_api.config.security.Security;
-import com.gabriel.workshop_api.model.User;
-import com.gabriel.workshop_api.dto.request.UserRequest;
-import com.gabriel.workshop_api.service.UserService;
+import com.gabriel.campus_anakaton.config.jwt.JwtService;
+import com.gabriel.campus_anakaton.config.security.Security;
+import com.gabriel.campus_anakaton.model.User;
+import com.gabriel.campus_anakaton.dto.request.UserRequest;
+import com.gabriel.campus_anakaton.service.UserService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,13 +51,15 @@ public class UserControllerTest {
       User user = userRequest.toEntityUser();
 
       user.setId(1L);
-      user.setCodeUser("USER-1233");
+      user.setCodeUser("USERf844bd16");
+
+      String token = jwtService.generateToken(user);
 
       when(userService.save(any(User.class))).thenReturn(user);
 
         mockMvc.perform(post("/users/login")
                         .with(csrf())
-                .contentType(MediaType.APPLICATION_JSON)
+                .contentType(MediaType.APPLICATION_JSON + token)
                 .content(objectMapper.writeValueAsString(userRequest)))
                 .andExpect(status().is(HttpStatus.CREATED.value()))
                 .andExpect(jsonPath("$.id").exists())
@@ -84,19 +86,5 @@ public class UserControllerTest {
                         .content(objectMapper.writeValueAsString(userRequest)))
                 .andExpect(status().is(HttpStatus.OK.value()))
                 .andExpect(jsonPath("$.id").value(1));
-    }
-
-    @Test
-    @DisplayName("cadastrar com alguns campos inexistentes")
-    void nullHolder() throws Exception {
-
-        mockMvc.perform(post("/users")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString()))
-                .andExpect(status().is(HttpStatus.BAD_REQUEST.value()))
-                .andExpect(jsonPath("$.name").value(""))
-                .andExpect(jsonPath("$.email").value(""))
-                .andExpect(jsonPath("$.password").value(""))
-                .andExpect(jsonPath("$.password").value(""));
     }
 }

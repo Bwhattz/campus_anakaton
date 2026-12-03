@@ -1,9 +1,9 @@
-package com.gabriel.workshop_api.controller;
+package com.gabriel.campus_anakaton.controller;
 
-import com.gabriel.workshop_api.model.Event;
-import com.gabriel.workshop_api.dto.request.EventRequest;
-import com.gabriel.workshop_api.dto.response.EventResponse;
-import com.gabriel.workshop_api.service.EventService;
+import com.gabriel.campus_anakaton.model.Event;
+import com.gabriel.campus_anakaton.dto.request.EventRequest;
+import com.gabriel.campus_anakaton.dto.response.EventResponse;
+import com.gabriel.campus_anakaton.service.EventService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

@@ -1,7 +1,7 @@
-package com.gabriel.workshop_api.service;
+package com.gabriel.campus_anakaton.service;
 
-import com.gabriel.workshop_api.model.Category;
-import com.gabriel.workshop_api.repository.CategoryRepository;
+import com.gabriel.campus_anakaton.model.Category;
+import com.gabriel.campus_anakaton.repository.CategoryRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;

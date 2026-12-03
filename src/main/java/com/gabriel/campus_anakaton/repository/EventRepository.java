@@ -1,6 +1,6 @@
-package com.gabriel.workshop_api.repository;
+package com.gabriel.campus_anakaton.repository;
 
-import com.gabriel.workshop_api.model.Event;
+import com.gabriel.campus_anakaton.model.Event;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

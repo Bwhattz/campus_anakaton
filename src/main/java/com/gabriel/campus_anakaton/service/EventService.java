@@ -1,12 +1,19 @@
-package com.gabriel.workshop_api.service;
+package com.gabriel.campus_anakaton.service;
 
-import com.gabriel.workshop_api.error.EventNotFoundException;
-import com.gabriel.workshop_api.model.Event;
-import com.gabriel.workshop_api.repository.EventRepository;
+import com.gabriel.campus_anakaton.error.EventNotFoundException;
+import com.gabriel.campus_anakaton.model.Event;
+import com.gabriel.campus_anakaton.model.User;
+import com.gabriel.campus_anakaton.repository.EventRepository;
+import com.gabriel.campus_anakaton.repository.UserRepository;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -14,23 +21,52 @@ public class EventService {
 
     private final EventRepository eventRepository;
 
-    public EventService(EventRepository eventRepository) {
+    private final UserRepository userRepository;
+
+    private static final Long EXPIRATED_EVENT = Duration.ofHours(6).toMillis();
+
+    public EventService(EventRepository eventRepository, UserRepository userRepository) {
         this.eventRepository = eventRepository;
+        this.userRepository = userRepository;
     }
 
     @Transactional
     public Event save(Event event) {
 
-        if(event == null || event.getId() == null) {
+        if(event == null) {
             throw new IllegalArgumentException("É necessário preeencher para salvar");
         }
+
+        String userEmail = Objects.requireNonNull(SecurityContextHolder.getContext().getAuthentication()).getName();
+
+        User organizer = userRepository.findByUserEmail(userEmail)
+                        .orElseThrow(() -> new IllegalArgumentException("Organizador não encontrado"));
+
+        event.setOrganize(organizer);
 
         eventRepository.findByConflictEvent(event.getOrganize().getId(), event.getStartTime(), event.getEndTime())
                 .ifPresent(conflictEvent -> {
                     throw new IllegalArgumentException("Conflito de agenda: Este organizador já possui um evento marcado neste mesmo horário.");
                 });
 
+        validateTimeEvent(event);
+
         return eventRepository.save(event);
+    }
+
+    public void validateTimeEvent(Event event) {
+
+        if(event.getStartTime().isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("Data e o horário não pode ser no passado");
+        }
+
+        if(!event.getEndTime().isAfter(event.getStartTime())) {
+            throw new IllegalArgumentException("O horário de terminio deve ser posterior ao horário de início");
+        }
+
+        if(Duration.between(event.getStartTime(), event.getEndTime()).toMillis() > EXPIRATED_EVENT) {
+            throw new IllegalArgumentException("O evento não pode durar mais que 6 horas");
+        }
     }
 
     @Transactional

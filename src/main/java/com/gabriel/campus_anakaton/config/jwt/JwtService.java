@@ -1,6 +1,6 @@
-package com.gabriel.workshop_api.config.jwt;
+package com.gabriel.campus_anakaton.config.jwt;
 
-import com.gabriel.workshop_api.model.User;
+import com.gabriel.campus_anakaton.model.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
@@ -8,7 +8,6 @@ import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;

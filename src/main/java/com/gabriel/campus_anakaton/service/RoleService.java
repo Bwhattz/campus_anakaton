@@ -1,10 +1,10 @@
-package com.gabriel.workshop_api.service;
+package com.gabriel.campus_anakaton.service;
 
-import com.gabriel.workshop_api.error.RoleNotFoundException;
-import com.gabriel.workshop_api.model.Role;
-import com.gabriel.workshop_api.model.User;
-import com.gabriel.workshop_api.repository.RoleRepository;
-import com.gabriel.workshop_api.repository.UserRepository;
+import com.gabriel.campus_anakaton.error.RoleNotFoundException;
+import com.gabriel.campus_anakaton.model.Role;
+import com.gabriel.campus_anakaton.model.User;
+import com.gabriel.campus_anakaton.repository.RoleRepository;
+import com.gabriel.campus_anakaton.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

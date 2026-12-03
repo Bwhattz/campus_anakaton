@@ -3,11 +3,11 @@ version: '4.84.0'
 services:
   mysql:
     image: 'mysql:8.4'
-    container_name: workShop_mysql
+    container_name: campus_anakaton_mysql
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: admin
-      MYSQL_DATABASE: workShop_api
+      MYSQL_DATABASE: campus_anakaton
       MYSQL_USER: gabriel
       MYSQL_PASSWORD: admin
     ports:
@@ -19,7 +19,7 @@ services:
 
   web-app:
     build: .
-    container_name: workShop_app
+    container_name: campus_anakaton_app
     restart: always
     ports:
       - '8080:8080'

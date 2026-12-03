@@ -1,7 +1,7 @@
-package com.gabriel.workshop_api.repository;
+package com.gabriel.campus_anakaton.repository;
 
-import com.gabriel.workshop_api.model.Role;
-import com.gabriel.workshop_api.model.User;
+import com.gabriel.campus_anakaton.model.Role;
+import com.gabriel.campus_anakaton.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

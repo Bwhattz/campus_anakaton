@@ -1,7 +1,7 @@
-package com.gabriel.workshop_api.config.userdetails;
+package com.gabriel.campus_anakaton.config.userdetails;
 
-import com.gabriel.workshop_api.model.User;
-import com.gabriel.workshop_api.repository.UserRepository;
+import com.gabriel.campus_anakaton.model.User;
+import com.gabriel.campus_anakaton.repository.UserRepository;
 import org.jspecify.annotations.NonNull;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -36,7 +36,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         int attempt = attempts.getOrDefault(userPasswordTry.getPassword(), 3);
 
         if(attempt >= MAX_TRY) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException("Tentativas esgotadas");
         } else {
             attempts.put(userPasswordTry.getPassword(), attempt + 1);
         }

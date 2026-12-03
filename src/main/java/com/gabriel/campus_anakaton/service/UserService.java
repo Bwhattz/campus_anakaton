@@ -1,20 +1,21 @@
-package com.gabriel.workshop_api.service;
+package com.gabriel.campus_anakaton.service;
 
-import com.gabriel.workshop_api.enums.StatusProfile;
-import com.gabriel.workshop_api.enums.UserStatus;
-import com.gabriel.workshop_api.error.EmailDuplicateException;
-import com.gabriel.workshop_api.error.RoleNotFoundException;
-import com.gabriel.workshop_api.error.UserNotFoundException;
-import com.gabriel.workshop_api.model.Role;
-import com.gabriel.workshop_api.model.User;
-import com.gabriel.workshop_api.repository.RoleRepository;
-import com.gabriel.workshop_api.repository.UserRepository;
+import com.gabriel.campus_anakaton.enums.StatusProfile;
+import com.gabriel.campus_anakaton.enums.UserStatus;
+import com.gabriel.campus_anakaton.error.EmailDuplicateException;
+import com.gabriel.campus_anakaton.error.RoleNotFoundException;
+import com.gabriel.campus_anakaton.error.UserNotFoundException;
+import com.gabriel.campus_anakaton.model.Role;
+import com.gabriel.campus_anakaton.model.User;
+import com.gabriel.campus_anakaton.repository.RoleRepository;
+import com.gabriel.campus_anakaton.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -36,18 +37,17 @@ public class UserService {
     @Transactional
     public User save(User user) {
 
-        String role = user.getRoles().stream()
-                .filter(rol -> rol.getStatus() == StatusProfile.PARTICIPANT)
-                .findFirst()
-                .map(rol -> rol.getStatus().name())
-                .orElseThrow(() -> new IllegalArgumentException("Cargo não existe"));
-
-        Role defaultRole = roleRepository.findByRole(role)
+        Role defaultRole = roleRepository.findByRole(StatusProfile.PARTICIPANT.name())
                         .orElseThrow(() -> new RoleNotFoundException("É necessário requer um cargo"));
 
-        String validateEmail = validateEmail(user);
 
-        user.setEmail(validateEmail);
+        if(user.getRoles() == null) {
+            user.setRoles(new HashSet<>());
+        }
+        user.getRoles().clear();
+        user.getRoles().add(defaultRole);
+
+        String validateEmail = validateEmail(user);
 
         user.setEmail(validateEmail.trim().toLowerCase());
 
@@ -57,10 +57,20 @@ public class UserService {
 
         validatePassword(user);
 
-        user.getRoles().clear();
-        user.getRoles().add(defaultRole);
-
         return userRepository.save(user);
+    }
+
+    @Transactional
+    public User authenticate(String email, String password) {
+
+        User userAuthenticate = userRepository.findByUserEmail(email.trim().toLowerCase())
+                .orElseThrow(() -> new IllegalArgumentException("Email ou senha inválido"));
+
+        if(!passwordEncoder.matches(password, userAuthenticate.getPassword())) {
+            throw new IllegalArgumentException("Email ou senha incorretos");
+        }
+
+        return userRepository.save(userAuthenticate);
     }
 
     /**

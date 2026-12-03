@@ -1,7 +1,6 @@
-package com.gabriel.workshop_api.config.security;
+package com.gabriel.campus_anakaton.config.security;
 
-import com.gabriel.workshop_api.config.jwt.JwtAuthenticationFilter;
-import com.gabriel.workshop_api.config.jwt.JwtService;
+import com.gabriel.campus_anakaton.config.jwt.JwtAuthenticationFilter;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -38,18 +37,21 @@ public class Security {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth.
                         requestMatchers("/auth/**", "/v3/api-docs", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/users/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/users/login", "/users/register").permitAll()
                         .requestMatchers(HttpMethod.GET, "/users/**").hasAnyRole("ADMIN", "ORGANIZE")
                         .requestMatchers(HttpMethod.PUT, "/users/**").hasAnyRole("ADMIN" ,"PARTICIPANT")
                         .requestMatchers(HttpMethod.DELETE, "/users/delete/{id}").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/users/find_user/{name}/{email}").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/users/role/{rolesName}").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.POST, "/roles/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/roles/role/{roleName}").hasAuthority("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/roles/**").permitAll()
-                        .requestMatchers(HttpMethod.DELETE, "/roles/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/roles/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/roles/**").hasAnyRole("ADMIN", "ORGANIZE")
+                        .requestMatchers(HttpMethod.GET, "/roles/role/{roleName}").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/roles/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/roles/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/registrations/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/registrations/**").hasAnyRole("ADMIN", "ORGANIZE")
+                        .requestMatchers(HttpMethod.POST, "/categories/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/categories/**").hasRole("ADMIN")
 
 
                         .anyRequest().authenticated()
@@ -59,9 +61,9 @@ public class Security {
                 }))
                 .exceptionHandling(exception -> exception.authenticationEntryPoint((request, response, authException) -> {
                     if(authException == null) {
-                        response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+                        response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error de servidor");
                     } else {
-                        response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+                        response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Authorização negada");
                     }
                 }));
 

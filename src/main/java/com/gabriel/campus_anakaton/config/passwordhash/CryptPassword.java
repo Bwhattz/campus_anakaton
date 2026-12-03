@@ -1,4 +1,4 @@
-package com.gabriel.workshop_api.config.passwordhash;
+package com.gabriel.campus_anakaton.config.passwordhash;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

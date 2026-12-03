@@ -1,10 +1,10 @@
-package com.gabriel.workshop_api.service;
+package com.gabriel.campus_anakaton.service;
 
-import com.gabriel.workshop_api.enums.UserStatus;
-import com.gabriel.workshop_api.error.EmailDuplicateException;
-import com.gabriel.workshop_api.error.UserNotFoundException;
-import com.gabriel.workshop_api.model.User;
-import com.gabriel.workshop_api.repository.UserRepository;
+import com.gabriel.campus_anakaton.enums.UserStatus;
+import com.gabriel.campus_anakaton.error.EmailDuplicateException;
+import com.gabriel.campus_anakaton.error.UserNotFoundException;
+import com.gabriel.campus_anakaton.model.User;
+import com.gabriel.campus_anakaton.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

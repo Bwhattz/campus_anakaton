@@ -1,4 +1,4 @@
-package com.gabriel.workshop_api;
+package com.gabriel.campus_anakaton;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

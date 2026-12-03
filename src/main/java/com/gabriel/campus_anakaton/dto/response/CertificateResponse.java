@@ -1,15 +1,14 @@
-package com.gabriel.workshop_api.dto.response;
+package com.gabriel.campus_anakaton.dto.response;
 
-import com.gabriel.workshop_api.model.Certificate;
-import com.gabriel.workshop_api.model.Event;
-import com.gabriel.workshop_api.model.Registration;
-import com.gabriel.workshop_api.model.User;
+import com.gabriel.campus_anakaton.model.Certificate;
+import com.gabriel.campus_anakaton.model.Event;
+import com.gabriel.campus_anakaton.model.Registration;
+import com.gabriel.campus_anakaton.model.User;
 
+import java.time.LocalDate;
 import java.util.Optional;
 
 public record CertificateResponse(
-
-        Long id,
         String codeCertificate,
         Long registrationId,
         String studentName,
@@ -17,32 +16,21 @@ public record CertificateResponse(
 ) {
     public static CertificateResponse fromCertificate(Certificate certificate) {
 
-        if(certificate == null) {
-            return null;
-        }
+        Registration registration = certificate.getRegistration();
 
-        Optional<Registration> registration = Optional.ofNullable(certificate.getRegistration());
+        Long registrationId = registration != null ? registration.getId() : null;
 
-        Long registrationId = registration
-                .map(Registration::getId)
-                .orElse(null);
+        String studentName = (registration != null && registration.getUser() != null) ? registration.getUser().getName()
+                : "Estudante não identificado";
 
-        String name = registration
-                .map(Registration::getUser)
-                .map(User::getName)
-                .orElse("Estudante não identificado");
-
-        String title = registration
-                .map(Registration::getEvent)
-                .map(Event::getTitle)
-                .orElse("O título do evento não informado");
+        String eventTitle = (registration != null && registration.getEvent() != null) ? registration.getEvent().getTitle()
+                : "Título do evento não identificado";
 
         return new CertificateResponse(
-                certificate.getId(),
                 certificate.getCodeCertificate(),
                 registrationId,
-                name,
-                title
+                studentName,
+                eventTitle
         );
     }
 }

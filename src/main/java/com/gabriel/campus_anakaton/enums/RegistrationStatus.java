@@ -1,4 +1,4 @@
-package com.gabriel.workshop_api.enums;
+package com.gabriel.campus_anakaton.enums;
 
 public enum RegistrationStatus {
 

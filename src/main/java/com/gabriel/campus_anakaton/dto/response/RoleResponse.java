@@ -1,6 +1,6 @@
-package com.gabriel.workshop_api.dto.response;
+package com.gabriel.campus_anakaton.dto.response;
 
-import com.gabriel.workshop_api.model.Role;
+import com.gabriel.campus_anakaton.model.Role;
 
 public record RoleResponse(
 

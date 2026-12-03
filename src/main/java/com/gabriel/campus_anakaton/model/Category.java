@@ -1,4 +1,4 @@
-package com.gabriel.workshop_api.model;
+package com.gabriel.campus_anakaton.model;
 
 import jakarta.persistence.*;
 import lombok.*;

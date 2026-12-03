@@ -1,9 +1,9 @@
-package com.gabriel.workshop_api.dto.request;
+package com.gabriel.campus_anakaton.dto.request;
 
-import com.gabriel.workshop_api.enums.RegistrationStatus;
-import com.gabriel.workshop_api.model.Event;
-import com.gabriel.workshop_api.model.Registration;
-import com.gabriel.workshop_api.model.User;
+import com.gabriel.campus_anakaton.enums.RegistrationStatus;
+import com.gabriel.campus_anakaton.model.Event;
+import com.gabriel.campus_anakaton.model.Registration;
+import com.gabriel.campus_anakaton.model.User;
 import jakarta.validation.constraints.NotNull;
 
 public record RegistrationRequest(

@@ -1,4 +1,4 @@
-package com.gabriel.workshop_api.error;
+package com.gabriel.campus_anakaton.error;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

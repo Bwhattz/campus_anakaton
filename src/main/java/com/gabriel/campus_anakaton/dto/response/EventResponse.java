@@ -1,11 +1,10 @@
-package com.gabriel.workshop_api.dto.response;
+package com.gabriel.campus_anakaton.dto.response;
 
-import com.gabriel.workshop_api.model.Event;
+import com.gabriel.campus_anakaton.model.Event;
 
 import java.time.LocalDateTime;
 
 public record EventResponse(
-        Long id,
         String title,
         String description,
         LocalDateTime eventDate,
@@ -17,7 +16,6 @@ public record EventResponse(
     public static EventResponse fromEvent(Event event) {
 
         return new EventResponse(
-                event.getId(),
                 event.getTitle(),
                 event.getDescription(),
                 event.getEventDate(),

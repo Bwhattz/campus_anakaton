@@ -1,8 +1,8 @@
-package com.gabriel.workshop_api.config.security;
+package com.gabriel.campus_anakaton.config.security;
 
-import com.gabriel.workshop_api.enums.StatusProfile;
-import com.gabriel.workshop_api.model.Role;
-import com.gabriel.workshop_api.repository.RoleRepository;
+import com.gabriel.campus_anakaton.enums.StatusProfile;
+import com.gabriel.campus_anakaton.model.Role;
+import com.gabriel.campus_anakaton.repository.RoleRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;

@@ -1,10 +1,10 @@
-package com.gabriel.workshop_api.service;
+package com.gabriel.campus_anakaton.service;
 
-import com.gabriel.workshop_api.error.RegistrationNotFoundException;
-import com.gabriel.workshop_api.model.Certificate;
-import com.gabriel.workshop_api.model.Registration;
-import com.gabriel.workshop_api.repository.CertificateRepository;
-import com.gabriel.workshop_api.repository.RegistrationRepository;
+import com.gabriel.campus_anakaton.error.RegistrationNotFoundException;
+import com.gabriel.campus_anakaton.model.Certificate;
+import com.gabriel.campus_anakaton.model.Registration;
+import com.gabriel.campus_anakaton.repository.CertificateRepository;
+import com.gabriel.campus_anakaton.repository.RegistrationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

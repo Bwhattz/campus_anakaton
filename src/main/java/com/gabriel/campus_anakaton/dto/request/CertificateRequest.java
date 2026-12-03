@@ -1,7 +1,7 @@
-package com.gabriel.workshop_api.dto.request;
+package com.gabriel.campus_anakaton.dto.request;
 
-import com.gabriel.workshop_api.model.Certificate;
-import com.gabriel.workshop_api.model.Registration;
+import com.gabriel.campus_anakaton.model.Certificate;
+import com.gabriel.campus_anakaton.model.Registration;
 import jakarta.validation.constraints.NotNull;
 
 public record CertificateRequest(

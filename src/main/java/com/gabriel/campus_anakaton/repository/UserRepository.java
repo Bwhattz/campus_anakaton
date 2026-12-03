@@ -1,7 +1,7 @@
-package com.gabriel.workshop_api.repository;
+package com.gabriel.campus_anakaton.repository;
 
 
-import com.gabriel.workshop_api.model.User;
+import com.gabriel.campus_anakaton.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -19,21 +19,16 @@ public interface UserRepository extends JpaRepository<User, Long> {
                     "WHERE user.name = :name AND user.email = :email",
             nativeQuery = true
     )
-    Optional<User> findByUser(@Param("name_user") String name, @Param("email_user") String email);
+    Optional<User> findByUser(@Param("name") String name, @Param("email") String email);
 
-    @Query(
-            value = "SELECT COUNT(user.id) FROM users user " +
-                    "WHERE user.user_email = :userEmail",
-            nativeQuery = true
-    )
     boolean existsByEmail(String email);
 
     @Query(
             value = "SELECT user.* FROM users user " +
-                    "WHERE user.user_email = :userEmail",
+                    "WHERE user.email = :email",
             nativeQuery = true
     )
-    Optional<User> findByUserEmail(String userEmail);
+    Optional<User> findByUserEmail(String email);
 
     @Query(
             value = "SELECT user.* FROM users AS user " +
@@ -42,5 +37,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
                     "WHERE role.name = :name",
             nativeQuery = true
     )
-    List<User> findByRolesNative(@Param("role_name") String roleName);
+    List<User> findByRolesNative(@Param("name") String name);
 }

@@ -1,13 +1,13 @@
-package com.gabriel.workshop_api.dto.response;
+package com.gabriel.campus_anakaton.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.gabriel.workshop_api.model.Category;
+import com.gabriel.campus_anakaton.model.Category;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public record CategoryResponse(
+
         String name,
 
         @JsonIgnore

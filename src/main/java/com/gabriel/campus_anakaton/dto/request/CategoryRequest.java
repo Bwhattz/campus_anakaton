@@ -1,7 +1,8 @@
-package com.gabriel.workshop_api.dto.request;
+package com.gabriel.campus_anakaton.dto.request;
 
-import com.gabriel.workshop_api.model.Category;
+import com.gabriel.campus_anakaton.model.Category;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 public record CategoryRequest(
 

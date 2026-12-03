@@ -1,4 +1,4 @@
-package com.gabriel.workshop_api.config.swagger;
+package com.gabriel.campus_anakaton.config.swagger;
 
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
@@ -20,7 +20,7 @@ public class Swagger {
 
        return new OpenAPI()
                .info(new Info()
-                       .title("Anakaton Eventum")
+                       .title("Evento Anakaton")
                        .description("Sistema de eventos academicos desenvolvido com api")
                        .version("v3.0.0")
                        .contact(new Contact()

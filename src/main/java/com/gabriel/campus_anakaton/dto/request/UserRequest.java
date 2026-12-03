@@ -1,7 +1,7 @@
-package com.gabriel.workshop_api.dto.request;
+package com.gabriel.campus_anakaton.dto.request;
 
-import com.gabriel.workshop_api.enums.UserStatus;
-import com.gabriel.workshop_api.model.User;
+import com.gabriel.campus_anakaton.enums.UserStatus;
+import com.gabriel.campus_anakaton.model.User;
 import jakarta.validation.constraints.*;
 
 public record UserRequest(

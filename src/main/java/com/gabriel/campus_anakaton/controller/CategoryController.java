@@ -1,9 +1,9 @@
-package com.gabriel.workshop_api.controller;
+package com.gabriel.campus_anakaton.controller;
 
-import com.gabriel.workshop_api.model.Category;
-import com.gabriel.workshop_api.dto.request.CategoryRequest;
-import com.gabriel.workshop_api.dto.response.CategoryResponse;
-import com.gabriel.workshop_api.service.CategoryService;
+import com.gabriel.campus_anakaton.model.Category;
+import com.gabriel.campus_anakaton.dto.request.CategoryRequest;
+import com.gabriel.campus_anakaton.dto.response.CategoryResponse;
+import com.gabriel.campus_anakaton.service.CategoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -42,10 +42,12 @@ public class CategoryController {
         return ResponseEntity.ok().body(listCategory);
     }
 
-    @PutMapping
-    public ResponseEntity<CategoryResponse> updateCategory(@RequestBody @Valid CategoryRequest categoryRequest) {
+    @PutMapping(value = "/{id}")
+    public ResponseEntity<CategoryResponse> updateCategory(@PathVariable Long id, @RequestBody @Valid CategoryRequest categoryRequest) {
 
         Category updateCategoryEntity = categoryRequest.toEntity();
+
+        updateCategoryEntity.setId(id);
 
         Category serviceCategory = categoryService.update(updateCategoryEntity);
 

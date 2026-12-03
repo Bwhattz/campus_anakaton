@@ -1,10 +1,11 @@
-package com.gabriel.workshop_api.controller;
+package com.gabriel.campus_anakaton.controller;
 
-import com.gabriel.workshop_api.config.jwt.JwtService;
-import com.gabriel.workshop_api.model.User;
-import com.gabriel.workshop_api.dto.request.UserRequest;
-import com.gabriel.workshop_api.dto.response.UserResponse;
-import com.gabriel.workshop_api.service.UserService;
+import com.gabriel.campus_anakaton.config.jwt.JwtService;
+import com.gabriel.campus_anakaton.dto.request.LoginRequest;
+import com.gabriel.campus_anakaton.model.User;
+import com.gabriel.campus_anakaton.dto.request.UserRequest;
+import com.gabriel.campus_anakaton.dto.response.UserResponse;
+import com.gabriel.campus_anakaton.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -37,6 +38,22 @@ public class UserController {
                 .body(userResponse);
     }
 
+    @PostMapping(value = "register")
+    public ResponseEntity<UserResponse> register(@RequestBody @Valid LoginRequest loginRequest) {
+
+        User request = loginRequest.loginEntity();
+
+        User userAuthenticate = userService.authenticate(request.getEmail(), request.getPassword());
+
+        String tokenUser = jwtToken.generateToken(userAuthenticate);
+
+        UserResponse userResponse = UserResponse.fromUser(userAuthenticate);
+
+        return ResponseEntity.status(HttpStatus.OK)
+                .header("Authorization", "Bearer " + tokenUser)
+                .body(userResponse);
+    }
+
     @GetMapping
     public ResponseEntity<List<UserResponse>> getUsers() {
 
@@ -48,9 +65,11 @@ public class UserController {
     }
 
     @PutMapping
-    public ResponseEntity<UserResponse> updateUsers(@RequestBody @Valid UserRequest userRequest) {
+    public ResponseEntity<UserResponse> updateUsers(@PathVariable Long id, @RequestBody @Valid UserRequest userRequest) {
 
         User user = userRequest.toEntityUser();
+
+        user.setId(id);
 
         User serviceUser = userService.update(user);
 

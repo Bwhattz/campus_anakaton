@@ -1,9 +1,12 @@
-package com.gabriel.workshop_api.dto.response;
+package com.gabriel.campus_anakaton.dto.response;
 
-import com.gabriel.workshop_api.enums.RegistrationStatus;
-import com.gabriel.workshop_api.model.Registration;
+import com.gabriel.campus_anakaton.enums.RegistrationStatus;
+import com.gabriel.campus_anakaton.model.Event;
+import com.gabriel.campus_anakaton.model.Registration;
+import com.gabriel.campus_anakaton.model.User;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 public record RegistrationResponse(
         LocalDateTime registrationDate,
@@ -13,8 +16,9 @@ public record RegistrationResponse(
 ) {
         public static RegistrationResponse fromRegistration(Registration registration) {
 
-                final Long eventId = registration.getId() != null ? registration.getEvent().getId() : null;
-                final Long userId = registration.getUser() != null ? registration.getUser().getId() : null;
+                Long eventId = registration.getEvent() != null ? registration.getEvent().getId() : null;
+
+                Long userId = registration.getUser() != null ? registration.getUser().getId() : null;
 
                 return new RegistrationResponse(
                         registration.getRegistrationDate(),

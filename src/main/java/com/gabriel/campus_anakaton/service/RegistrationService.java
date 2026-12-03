@@ -1,13 +1,13 @@
-package com.gabriel.workshop_api.service;
+package com.gabriel.campus_anakaton.service;
 
-import com.gabriel.workshop_api.enums.RegistrationStatus;
-import com.gabriel.workshop_api.error.RegistrationNotFoundException;
-import com.gabriel.workshop_api.model.Event;
-import com.gabriel.workshop_api.model.Registration;
-import com.gabriel.workshop_api.model.User;
-import com.gabriel.workshop_api.repository.EventRepository;
-import com.gabriel.workshop_api.repository.RegistrationRepository;
-import com.gabriel.workshop_api.repository.UserRepository;
+import com.gabriel.campus_anakaton.enums.RegistrationStatus;
+import com.gabriel.campus_anakaton.error.RegistrationNotFoundException;
+import com.gabriel.campus_anakaton.model.Event;
+import com.gabriel.campus_anakaton.model.Registration;
+import com.gabriel.campus_anakaton.model.User;
+import com.gabriel.campus_anakaton.repository.EventRepository;
+import com.gabriel.campus_anakaton.repository.RegistrationRepository;
+import com.gabriel.campus_anakaton.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
